@@ -1992,6 +1992,11 @@ async function addGameURLToLibrary(url) {
   }
 
   const fallbackName = filenameFromURL(parsed.href);
+  if (!GAME_FILE_EXT_RE.test(fallbackName)) {
+    showToast("Unsupported game format. Use ISO, CSO, CHD, PBP, ELF or PRX.");
+    setStatus("Unsupported game format", "err");
+    return;
+  }
   showToast("Downloading " + fallbackName + "…");
   showLoading("Downloading " + fallbackName + "…");
   setStatus("Downloading " + fallbackName, "run");
@@ -2001,6 +2006,9 @@ async function addGameURLToLibrary(url) {
     if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
     const headerName = filenameFromContentDisposition(response.headers.get("content-disposition"));
     const name = (headerName || fallbackName).replace(/[^a-zA-Z0-9._-]/g, "_");
+    if (!GAME_FILE_EXT_RE.test(name)) {
+      throw new Error("The downloaded file name has an unsupported format. Expected ISO, CSO, CHD, PBP, ELF or PRX.");
+    }
     const stored = await storeGameResponse(name, response);
     const storedName = stored.name;
     hideLoading();
