@@ -121,6 +121,15 @@
             <div><h1>Games</h1><p id="libraryCount">0 games</p></div>
             <label class="btn primary" id="libraryImportLabel"><i data-lucide="folder-plus"></i> Add game<input id="libraryImportFile" type="file" accept=".iso,.cso,.chd,.pbp,.elf,.prx,.zip"></label>
           </div>
+          <section class="crystal-quest-card" aria-labelledby="crystalQuestTitle">
+            <div class="crystal-quest-art" aria-hidden="true"><span class="crystal-orbit"></span><span class="crystal-gem">◆</span></div>
+            <div class="crystal-quest-copy">
+              <span class="crystal-quest-kicker">ORIGINAL PSP HOMEBREW</span>
+              <h2 id="crystalQuestTitle">Crystal Quest</h2>
+              <p>A tiny 3D island adventure made for PSP. Explore, jump and collect ten glowing crystals.</p>
+              <div class="crystal-quest-actions"><button id="crystalQuestInstallBtn" type="button" class="primary">Add to my library</button><span id="crystalQuestInstallStatus" role="status" aria-live="polite">Free original game · Built for PPSSPP</span></div>
+            </div>
+          </section>
           <div class="collection-toolbar">
             <label class="search-field"><i data-lucide="search"></i><span class="sr-only">Search games</span><input id="librarySearch" type="search" placeholder="Search games" autocomplete="off"></label>
             <label class="sort-field"><span class="sr-only">Sort games</span><select id="librarySort"><option value="title">Title A–Z</option><option value="title-desc">Title Z–A</option><option value="size">File size</option></select></label>
