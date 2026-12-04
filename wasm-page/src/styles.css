@@ -740,3 +740,18 @@ button.demo-activity { gap: 7px; border-color: #b0dcd64d; color: var(--accent2);
 .touch-layout-editor-help .field-help {
   margin-bottom: 0;
 }
+
+
+/* Original built-in PSP homebrew spotlight */
+.crystal-quest-card{display:flex;align-items:center;gap:22px;margin:18px 0 22px;padding:20px;border:1px solid rgba(115,210,220,.25);border-radius:20px;background:linear-gradient(115deg,rgba(17,45,59,.96),rgba(22,31,53,.96));overflow:hidden}
+.crystal-quest-art{position:relative;display:grid;place-items:center;flex:0 0 116px;height:116px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#357f91 0,#21465f 45%,#17283d 100%);overflow:hidden}
+.crystal-orbit{position:absolute;width:82px;height:82px;border:1px solid rgba(133,238,245,.45);border-radius:50%;transform:rotate(-25deg) scaleY(.48)}
+.crystal-gem{position:relative;color:#9cfaff;font-size:58px;line-height:1;text-shadow:0 0 18px rgba(90,240,255,.65)}
+.crystal-quest-copy{min-width:0;flex:1}
+.crystal-quest-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#8fe8ec}
+.crystal-quest-copy h2{margin:5px 0 6px;font-size:22px}
+.crystal-quest-copy p{margin:0 0 13px;color:var(--text-muted,#aab4c4);font-size:13px;line-height:1.5}
+.crystal-quest-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crystal-quest-actions button{min-height:42px}
+.crystal-quest-actions span{font-size:11px;color:var(--text-muted,#aab4c4)}
+@media(max-width:560px){.crystal-quest-card{align-items:flex-start;gap:14px;padding:14px;border-radius:16px}.crystal-quest-art{flex-basis:76px;height:82px}.crystal-gem{font-size:43px}.crystal-orbit{width:62px;height:62px}.crystal-quest-copy h2{font-size:19px}.crystal-quest-copy p{font-size:12px}}
