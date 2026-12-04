@@ -24,7 +24,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build-crystal-quest:
+    name: Build native PSP homebrew
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Compile Crystal Quest with PSPDEV
+        run: |
+          docker run --rm \
+            -v "$PWD/homebrew/crystal-quest:/src" \
+            -w /src \
+            pspdev/pspdev:latest \
+            make
+      - name: Verify PSP package
+        run: python3 -c "from pathlib import Path; p=Path('homebrew/crystal-quest/EBOOT.PBP'); d=p.read_bytes(); assert d[:4] == bytes([0,80,66,80]) and len(d) > 40"
+      - name: Upload built game
+        uses: actions/upload-artifact@v5
+        with:
+          name: crystal-quest-psp
+          path: homebrew/crystal-quest/EBOOT.PBP
+          if-no-files-found: error
+          retention-days: 30
+
   build:
+    needs: build-crystal-quest
     name: Build PPSSPP Web
     runs-on: ubuntu-latest
     container:
@@ -37,6 +61,11 @@ jobs:
           fetch-depth: 1
           submodules: recursive
 
+      - name: Download Crystal Quest PSP package
+        uses: actions/download-artifact@v6
+        with:
+          name: crystal-quest-psp
+          path: wasm-page/public/games/crystal-quest
       - name: Configure Git safe directory
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
