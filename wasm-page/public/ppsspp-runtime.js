@@ -5494,7 +5494,37 @@ document.addEventListener("focusin", updateCollectionPageStatus);
 on("tabLibrary", "scroll", updateCollectionPageStatus);
 on("libraryPrevBtn", "click", () => changeLibraryPage(-1));
 on("libraryNextBtn", "click", () => changeLibraryPage(1));
+async function installCrystalQuest() {
+  const button = byId("crystalQuestInstallBtn");
+  const status = byId("crystalQuestInstallStatus");
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  button.textContent = "Installing…";
+  if (status) status.textContent = "Downloading the original PSP homebrew package…";
+  try {
+    const existing = (await opfsWalk(OPFS_GAMES_DIR, "", false)).find(game => game.path.toLowerCase() === "crystal-quest.pbp");
+    if (!existing) {
+      const response = await fetch("games/crystal-quest/EBOOT.PBP", { cache: "no-store", credentials: "same-origin" });
+      if (!response.ok) throw new Error("The game package is not published yet. Wait for the Pages build to finish.");
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.length < 40 || bytes.length > 32 * 1024 * 1024 ||
+          bytes[0] !== 0x00 || bytes[1] !== 0x50 || bytes[2] !== 0x42 || bytes[3] !== 0x50) {
+        throw new Error("The downloaded file is not a valid PSP PBP package.");
+      }
+      await opfsPutGame("Crystal-Quest.pbp", bytes);
+    }
+    await refreshLibrary();
+    if (status) status.textContent = "Installed. Find Crystal Quest in Games below.";
+    button.textContent = "Added to library";
+    showToast("Crystal Quest added to your PSP library.");
+  } catch (error) {
+    if (status) status.textContent = error?.message || "Installation failed.";
+    button.textContent = "Try again";
+    button.disabled = false;
+  }
+}
 on("refreshLibraryBtn", "click", refreshLibrary);
+on("crystalQuestInstallBtn", "click", installCrystalQuest);
 on("libraryGrid", "click", e => {
   const button = e.target.closest("button[data-action]");
   if (!button) return;
