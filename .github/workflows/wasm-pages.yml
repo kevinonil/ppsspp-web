@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: pages-${{ github.event.pull_request.number || 'publish' }}
