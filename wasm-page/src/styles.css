@@ -682,3 +682,61 @@ button.demo-activity { gap: 7px; border-color: #b0dcd64d; color: var(--accent2);
 .achievement-list li { padding: 12px; border: 1px solid var(--border, #ffffff24); border-radius: 8px; }
 .achievement-list p { margin: 6px 0 0; opacity: .75; }
 .achievement-unlocked { border-color: #7acb92 !important; }
+
+
+/* Mobile touch-layout editing guidance */
+.touch-layout-editor-help {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(139, 198, 236, .24);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(83, 109, 255, .10), rgba(155, 92, 255, .08));
+}
+.touch-layout-editor-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.touch-layout-editor-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #c6d9ff;
+  background: rgba(83, 109, 255, .18);
+}
+.touch-layout-editor-heading h3 {
+  margin: 0 0 4px;
+}
+.touch-layout-editor-heading p {
+  margin: 0;
+  color: var(--muted, #aab1c5);
+}
+.touch-layout-editor-help details {
+  margin-top: 12px;
+}
+.touch-layout-editor-help summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(139, 198, 236, .28);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--text, #f3f5ff);
+  background: rgba(255, 255, 255, .05);
+}
+.touch-layout-editor-help ol {
+  margin: 12px 0;
+  padding-inline-start: 22px;
+}
+.touch-layout-editor-help li {
+  margin: 8px 0;
+  line-height: 1.55;
+}
+.touch-layout-editor-help .field-help {
+  margin-bottom: 0;
+}
