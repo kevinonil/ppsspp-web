@@ -59,6 +59,7 @@ static void drawMesh(const Vertex *v, int count) {
  sceGumDrawArray(GU_TRIANGLES, GU_COLOR_8888 | GU_VERTEX_32BITF | GU_TRANSFORM_3D, count, 0, v);
 }
 static void box(float x,float y,float z,float sx,float sy,float sz,unsigned int tint) {
+ (void)tint;
  sceGumPushMatrix();
  ScePspFVector3 p={x,y,z}, s={sx,sy,sz};
  sceGumTranslate(&p); sceGumScale(&s);
