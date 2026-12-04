@@ -430,7 +430,7 @@ test('remote game URL import validates the server-provided filename as well as t
   const messages = [];
   let stored = false;
   const ctx = load(['addGameURLToLibrary', 'filenameFromURL', 'filenameFromContentDisposition'], {
-    URL, location: { href: 'https://emulator.example/' },
+    URL, Response, location: { href: 'https://emulator.example/' },
     GAME_FILE_EXT_RE: /\.(iso|cso|chd|pbp|elf|prx)$/i,
     showToast: message => messages.push(message),
     setStatus: message => messages.push(message),
