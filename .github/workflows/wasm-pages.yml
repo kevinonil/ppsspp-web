@@ -8,6 +8,12 @@ on:
     branches:
       - wasm
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Build and deploy the PSP web emulator'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
