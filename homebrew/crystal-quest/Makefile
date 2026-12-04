@@ -13,4 +13,5 @@ PSP_EBOOT_PIC1 =
 PSP_EBOOT_SND0 =
 PSP_EBOOT_PSAR =
 
+PSPSDK := $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
