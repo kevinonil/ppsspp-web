@@ -1,0 +1,41 @@
+name: Build Crystal Quest PSP game
+
+on:
+  push:
+    branches: [wasm]
+    paths:
+      - "homebrew/crystal-quest/**"
+      - ".github/workflows/build-crystal-quest.yml"
+  pull_request:
+    branches: [wasm]
+    paths:
+      - "homebrew/crystal-quest/**"
+      - ".github/workflows/build-crystal-quest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build native PSP homebrew
+        run: |
+          docker run --rm \
+            -v "$PWD/homebrew/crystal-quest:/src" \
+            -w /src \
+            pspdev/pspdev:latest \
+            make
+      - name: Verify EBOOT package
+        run: |
+          test -s homebrew/crystal-quest/EBOOT.PBP
+          test "$(od -An -tc -N4 homebrew/crystal-quest/EBOOT.PBP | tr -d ' \n')" = "PBP"
+          ls -lh homebrew/crystal-quest/EBOOT.PBP
+      - uses: actions/upload-artifact@v5
+        with:
+          name: crystal-quest-psp
+          path: homebrew/crystal-quest/EBOOT.PBP
+          if-no-files-found: error
+          retention-days: 30
