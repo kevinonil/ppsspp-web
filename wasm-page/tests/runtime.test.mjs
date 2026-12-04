@@ -416,7 +416,7 @@ test('remote game URL import rejects unsupported extensions before making a netw
   const messages = [];
   const ctx = load(['addGameURLToLibrary', 'filenameFromURL'], {
     URL, location: { href: 'https://emulator.example/' },
-    GAME_FILE_EXT_RE: /\\.(iso|cso|chd|pbp|elf|prx)$/i,
+    GAME_FILE_EXT_RE: /\.(iso|cso|chd|pbp|elf|prx)$/i,
     showToast: message => messages.push(message),
     setStatus: message => messages.push(message),
     fetch: async () => { fetchCalls++; throw new Error('must not fetch unsupported content'); },
@@ -431,7 +431,7 @@ test('remote game URL import validates the server-provided filename as well as t
   let stored = false;
   const ctx = load(['addGameURLToLibrary', 'filenameFromURL', 'filenameFromContentDisposition'], {
     URL, location: { href: 'https://emulator.example/' },
-    GAME_FILE_EXT_RE: /\\.(iso|cso|chd|pbp|elf|prx)$/i,
+    GAME_FILE_EXT_RE: /\.(iso|cso|chd|pbp|elf|prx)$/i,
     showToast: message => messages.push(message),
     setStatus: message => messages.push(message),
     showLoading() {}, hideLoading() {},
@@ -441,7 +441,7 @@ test('remote game URL import validates the server-provided filename as well as t
     }),
     storeGameResponse: async () => { stored = true; },
   });
-  await ctx.addGameURLToLibrary('https://cdn.example/download?token=abc');
+  await ctx.addGameURLToLibrary('https://cdn.example/game.iso?token=abc');
   assert.equal(stored, false);
   assert.ok(messages.some(message => /unsupported format/i.test(message)));
 });
