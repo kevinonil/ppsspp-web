@@ -411,6 +411,41 @@ test('an interrupted game download aborts the OPFS transaction', async () => {
   assert.equal(aborted, true);
 });
 
+test('remote game URL import rejects unsupported extensions before making a network request', async () => {
+  let fetchCalls = 0;
+  const messages = [];
+  const ctx = load(['addGameURLToLibrary', 'filenameFromURL'], {
+    URL, location: { href: 'https://emulator.example/' },
+    GAME_FILE_EXT_RE: /\\.(iso|cso|chd|pbp|elf|prx)$/i,
+    showToast: message => messages.push(message),
+    setStatus: message => messages.push(message),
+    fetch: async () => { fetchCalls++; throw new Error('must not fetch unsupported content'); },
+  });
+  await ctx.addGameURLToLibrary('https://cdn.example/game.txt?token=abc');
+  assert.equal(fetchCalls, 0);
+  assert.ok(messages.some(message => /Unsupported game format/i.test(message)));
+});
+
+test('remote game URL import validates the server-provided filename as well as the URL path', async () => {
+  const messages = [];
+  let stored = false;
+  const ctx = load(['addGameURLToLibrary', 'filenameFromURL', 'filenameFromContentDisposition'], {
+    URL, location: { href: 'https://emulator.example/' },
+    GAME_FILE_EXT_RE: /\\.(iso|cso|chd|pbp|elf|prx)$/i,
+    showToast: message => messages.push(message),
+    setStatus: message => messages.push(message),
+    showLoading() {}, hideLoading() {},
+    log: message => messages.push(message),
+    fetch: async () => new Response(new Uint8Array([1, 2, 3]), {
+      headers: { 'content-disposition': 'attachment; filename="payload.txt"' },
+    }),
+    storeGameResponse: async () => { stored = true; },
+  });
+  await ctx.addGameURLToLibrary('https://cdn.example/download?token=abc');
+  assert.equal(stored, false);
+  assert.ok(messages.some(message => /unsupported format/i.test(message)));
+});
+
 test('a packaged cache revision always selects its matching core, even beside an older local release', async () => {
   const checked = [], selected = [];
   const ctx = load(['selectBuildDir'], {
