@@ -111,9 +111,6 @@ static void drawWorld(float time) {
 }
 static void begin3d(void) {
  sceGuStart(GU_DIRECT,list);
- sceGuDrawBuffer(GU_PSM_8888,frameA,512);
- sceGuDispBuffer(SCREEN_W,SCREEN_H,frameB,512);
- sceGuDepthBuffer(depth,512);
  sceGuOffset(2048-SCREEN_W/2,2048-SCREEN_H/2);
  sceGuViewport(2048,2048,SCREEN_W,SCREEN_H);
  sceGuDepthRange(65535,0);
